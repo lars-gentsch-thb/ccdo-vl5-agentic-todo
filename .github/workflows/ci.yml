@@ -1,0 +1,43 @@
+name: CI
+
+# Jeder Push nach main und jeder Pull Request (auch die der Agenten) wird gebaut und geprüft.
+# workflow_dispatch: manuell startbar, z. B. für PRs, die mit GITHUB_TOKEN angelegt wurden
+# (solche PRs lösen von sich aus keine weiteren Workflows aus).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Bauen und testen
+        run: ./mvnw -B verify
+
+  trivy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Trivy-Action per Commit-SHA gepinnt (Supply-Chain-Vorfall März 2026,
+      # CVE-2026-33634 / GHSA-69fq-xp46-6x23: Tags wurden auf Schadcode umgebogen).
+      # scan-type fs: prüft das Repository (pom.xml-Abhängigkeiten, versehentlich eingecheckte Secrets).
+      - name: Trivy-Scan als Quality Gate (CRITICAL/HIGH mit verfügbarem Fix)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          format: table
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '1'

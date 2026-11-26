@@ -1,0 +1,18 @@
+{
+  // Projektkonfiguration für OpenCode (V2-Format, siehe https://opencode.ai/docs/permissions).
+  // ralph.sh und .github/workflows/opencode.yml starten den Agenten mit --auto: Alles, was hier
+  // nicht ausdrücklich verboten ist, darf er ohne Rückfrage. Commit, Push und PR übernehmen
+  // Skript bzw. Workflow erst nach grünem Build, deshalb sind sie dem Agenten verboten.
+  // gh issue ... bleibt erlaubt, damit /to-spec und /to-tickets Issues anlegen können.
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "shell", "resource": "git commit *", "effect": "deny" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git reset *", "effect": "deny" },
+    { "action": "shell", "resource": "gh pr *", "effect": "deny" },
+    { "action": "shell", "resource": "gh repo delete *", "effect": "deny" },
+    { "action": "shell", "resource": "gh secret *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+  ],
+}

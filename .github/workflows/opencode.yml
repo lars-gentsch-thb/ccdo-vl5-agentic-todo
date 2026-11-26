@@ -1,0 +1,126 @@
+name: opencode
+
+# Variante C (Demo): Ein Kommentar mit /oc oder /opencode unter einem Issue startet OpenCode
+# auf einem GitHub-Runner. Ist der Build danach grün, legt der Workflow einen Branch und einen
+# Pull Request mit "Closes #<nr>" an. Anleitung und Quellen: docs/variante-c-opencode.md
+#
+# Hinweis: Die frühere fertige Action anomalyco/opencode/github wird seit OpenCode v2.2.0
+# nicht mehr veröffentlicht. Deshalb ruft dieser Workflow die CLI direkt auf, wie in
+# https://opencode.ai/docs/cli/commands (Abschnitt "CI") beschrieben.
+on:
+  issue_comment:
+    types: [created]
+
+# Standard: keine Rechte; der Job bekommt nur, was er braucht.
+permissions: {}
+
+concurrency:
+  group: opencode-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  opencode:
+    # Nur Kommentare unter Issues (nicht unter PRs), nur mit Trigger-Wort und
+    # nur von Personen mit Schreibzugriff auf das Repo (Schutz vor fremden Kommentaren).
+    if: >-
+      !github.event.issue.pull_request &&
+      (contains(github.event.comment.body, '/oc') || contains(github.event.comment.body, '/opencode')) &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write        # Branch pushen
+      pull-requests: write   # PR anlegen
+      issues: write          # Ergebnis als Kommentar ins Issue schreiben
+    env:
+      # Kostenloses Modell aus OpenCode Zen; die Liste wechselt, aktuell prüfen:
+      # https://opencode.ai/docs/zen  (Repo-Variable OPENCODE_MODEL überschreibt den Standard)
+      MODEL: ${{ vars.OPENCODE_MODEL || 'opencode/deepseek-v4.1-flash-free' }}
+      OPENCODE_CLI_VERSION: 2.3.2
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      ISSUE_TITLE: ${{ github.event.issue.title }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      COMMENT_BODY: ${{ github.event.comment.body }}
+    steps:
+      # Token nicht in .git/config ablegen: Der Agent soll ihn nicht sehen (GH_TOKEN gibt es
+      # nur in den Schritten ohne Agent, OPENCODE_API_KEY nur im Agenten-Schritt).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Start im Issue quittieren
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "OpenCode arbeitet an diesem Issue (Modell \`$MODEL\`): $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+      - name: OpenCode installieren (feste Version)
+        run: npm install --global "@opencode/cli@$OPENCODE_CLI_VERSION"
+
+      # Issue-Text und Kommentar kommen nur über Umgebungsvariablen in das Skript,
+      # nie direkt per ${{ }} in run: (Schutz vor Script Injection).
+      - name: OpenCode ausführen
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+        run: |
+          prompt="$(cat PROMPT.md)
+
+          ---
+          ## Issue #${ISSUE_NUMBER}: ${ISSUE_TITLE}
+
+          ${ISSUE_BODY}
+
+          ## Auslösender Kommentar
+
+          ${COMMENT_BODY}"
+          opencode run --standalone --auto --archived --model "$MODEL" "$prompt"
+
+      - name: Bauen und testen
+        run: ./mvnw -B verify
+
+      - name: Branch, Commit und Pull Request
+        id: pr
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Keine Änderungen durch den Agenten."
+            echo "url=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          branch="opencode/issue-${ISSUE_NUMBER}-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          git switch -c "$branch"
+          git add -A
+          git commit -m "Issue #${ISSUE_NUMBER}: ${ISSUE_TITLE}"
+          git push origin "$branch"
+          url=$(gh pr create --base "$DEFAULT_BRANCH" --head "$branch" \
+            --title "Issue #${ISSUE_NUMBER}: ${ISSUE_TITLE}" \
+            --body "Closes #${ISSUE_NUMBER}
+
+          Von OpenCode erzeugt (Modell \`$MODEL\`), \`./mvnw verify\` war im Workflow grün. Bitte vor dem Merge reviewen.")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Ergebnis ins Issue schreiben
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" = "success" ] && [ -n "$PR_URL" ]; then
+            msg="Fertig, Pull Request: $PR_URL"
+          elif [ "$JOB_STATUS" = "success" ]; then
+            msg="OpenCode ist fertig, hat aber nichts geändert."
+          else
+            msg="Abgebrochen (Status: $JOB_STATUS), z. B. weil der Build rot war. Log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi
+          gh issue comment "$ISSUE_NUMBER" --body "$msg"

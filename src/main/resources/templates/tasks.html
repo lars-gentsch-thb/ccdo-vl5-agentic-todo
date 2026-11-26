@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GTD-Todo</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+        ul { list-style: none; padding: 0; }
+        li { display: flex; justify-content: space-between; align-items: center; padding: .4rem 0; border-bottom: 1px solid #ddd; }
+        .done { text-decoration: line-through; color: #888; }
+        .error { color: #b00020; }
+        form.inline { margin: 0; }
+    </style>
+</head>
+<body>
+<h1>GTD-Todo</h1>
+
+<h2>Neue Aufgabe</h2>
+<form th:action="@{/tasks}" th:object="${taskRequest}" method="post">
+    <input type="text" th:field="*{title}" placeholder="Was ist zu tun?" maxlength="200" aria-label="Titel">
+    <button type="submit">Anlegen</button>
+    <p class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Fehler</p>
+</form>
+
+<h2>Aufgaben</h2>
+<p th:if="${#lists.isEmpty(tasks)}">Keine Aufgaben vorhanden.</p>
+<ul>
+    <li th:each="task : ${tasks}">
+        <span th:text="${task.title}" th:classappend="${task.done} ? 'done'">Titel</span>
+        <form class="inline" th:unless="${task.done}" th:action="@{/tasks/{id}/done(id=${task.id})}" method="post">
+            <button type="submit">Erledigt</button>
+        </form>
+    </li>
+</ul>
+</body>
+</html>
