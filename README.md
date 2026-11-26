@@ -20,9 +20,9 @@ ralph.sh                               Lehrbeispiel Ralph-Loop: Issue → Agent 
 opencode.jsonc                         Was der Agent nicht darf (commit, push, PR …)
 docs/uebung.md                         Anleitung für die Übung, Schritt für Schritt
 docs/fallback-issues/                  fertige Tickets, falls /to-tickets nicht klappt
-docs/variante-c-opencode.md            Demo: OpenCode als Agent in GitHub Actions
+docs/agent-in-github-actions.md        Demo: OpenCode als Agent in GitHub Actions
 .github/workflows/ci.yml               Build + Tests, Trivy-Scan (fs)
-.github/workflows/opencode.yml         Variante C: Agent per Kommentar /oc
+.github/workflows/opencode.yml         Agent in GitHub Actions: per Kommentar /oc
 ```
 
 ## Schnellstart
@@ -65,7 +65,7 @@ Fehler kommen als Problem Details (RFC 9457), Validierungsfehler zusätzlich mit
 
 - Übung: [`docs/uebung.md`](docs/uebung.md)
 - Regeln für Agenten: [`AGENTS.md`](AGENTS.md)
-- Variante C (Agent in GitHub Actions): [`docs/variante-c-opencode.md`](docs/variante-c-opencode.md)
+- Agent in GitHub Actions (Demo): [`docs/agent-in-github-actions.md`](docs/agent-in-github-actions.md)
 
 `ralph.sh` und der Workflow `opencode.yml` sind Lehrbeispiele. Der Agent läuft dort ohne Rückfragen;
 verwenden Sie beides nur in einem Übungs-Repo ohne Secrets.

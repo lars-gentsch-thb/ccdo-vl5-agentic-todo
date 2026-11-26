@@ -1,8 +1,8 @@
 name: opencode
 
-# Variante C (Demo): Ein Kommentar mit /oc oder /opencode unter einem Issue startet OpenCode
+# Agent in GitHub Actions (Demo): Ein Kommentar mit /oc oder /opencode unter einem Issue startet OpenCode
 # auf einem GitHub-Runner. Ist der Build danach grün, legt der Workflow einen Branch und einen
-# Pull Request mit "Closes #<nr>" an. Anleitung und Quellen: docs/variante-c-opencode.md
+# Pull Request mit "Closes #<nr>" an. Anleitung und Quellen: docs/agent-in-github-actions.md
 #
 # Hinweis: Die frühere fertige Action anomalyco/opencode/github wird seit OpenCode v2.2.0
 # nicht mehr veröffentlicht. Deshalb ruft dieser Workflow die CLI direkt auf, wie in

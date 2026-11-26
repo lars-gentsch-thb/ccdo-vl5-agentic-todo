@@ -1,4 +1,4 @@
-# Variante C: OpenCode als Agent in GitHub Actions (Demo)
+# Agent in GitHub Actions: OpenCode per Issue-Kommentar (Demo)
 
 Statt lokal mit `ralph.sh` arbeitet der Agent hier auf einem GitHub-Runner: Ein Kommentar `/oc` (oder `/opencode`)
 unter einem Issue startet den Workflow [`.github/workflows/opencode.yml`](../.github/workflows/opencode.yml).
@@ -86,7 +86,7 @@ Schutzmaßnahmen gegen Missbrauch:
 - Ob die Gratismodelle in CI auch **ganz ohne** `OPENCODE_API_KEY` erreichbar sind, ist in der Doku nicht eindeutig
   beschrieben. Der dokumentierte Weg ist ein Key, daher setzt der Workflow ihn.
 - Vor der Demo einmal mit einem kleinen Issue testen (Laufzeit, Modell, Rechte).
-- Für Studierenden-Forks ist Variante C nicht gedacht: Jede Person bräuchte einen eigenen Key als Secret.
+- Für Studierenden-Forks ist der Agent in GitHub Actions nicht gedacht: Jede Person bräuchte einen eigenen Key als Secret.
 
 ## Quellen
 
