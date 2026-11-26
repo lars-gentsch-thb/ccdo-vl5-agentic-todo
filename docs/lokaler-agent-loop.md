@@ -1,4 +1,4 @@
-# Übung VL5: Agentic Workflow mit OpenCode und einem Ralph-Loop
+# Übung VL5: Lokaler Agent-Loop mit OpenCode und Ralph
 
 Sie erweitern die GTD-Todo-App in diesem Repo nicht selbst, sondern lassen einen Coding-Agenten arbeiten.
 Ihre Aufgabe ist das, was dabei Menschen bleibt: klären, was gebaut werden soll, die Arbeit in kleine Tickets schneiden

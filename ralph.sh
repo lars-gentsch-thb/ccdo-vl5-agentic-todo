@@ -47,7 +47,7 @@ case "$MAX_ITERATIONS" in
 esac
 
 for cmd in git gh opencode; do
-  command -v "$cmd" > /dev/null || fail "'$cmd' nicht gefunden, siehe docs/uebung.md (Voraussetzungen)"
+  command -v "$cmd" > /dev/null || fail "'$cmd' nicht gefunden, siehe docs/lokaler-agent-loop.md (Voraussetzungen)"
 done
 
 [ -f PROMPT.md ] || fail "PROMPT.md fehlt"
@@ -117,7 +117,7 @@ $BODY"
     --body "Closes #$ISSUE
 
 Automatisch erzeugt von ralph.sh (Modell \`$MODEL\`). \`./mvnw verify\` war lokal grün.
-Bitte vor dem Merge reviewen (Checkliste in docs/uebung.md).")"
+Bitte vor dem Merge reviewen (Checkliste in docs/lokaler-agent-loop.md).")"
 
   # Label entfernen, damit der nächste Durchlauf das Issue nicht erneut nimmt
   gh issue edit "$ISSUE" --repo "$REPO" --remove-label "$READY_LABEL" > /dev/null

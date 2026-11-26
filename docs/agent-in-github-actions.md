@@ -41,7 +41,7 @@ erledigen im Workflow ein paar Zeilen `git` und `gh`.
 4. Optional **anderes Modell**: Repo-Variable `OPENCODE_MODEL` setzen, z. B.
    `gh variable set OPENCODE_MODEL --body opencode/big-pickle`. Standard im Workflow ist
    `opencode/deepseek-v4.1-flash-free`.
-5. Labels und Issues wie in [`uebung.md`](uebung.md) anlegen.
+5. Labels und Issues wie in [`lokaler-agent-loop.md`](lokaler-agent-loop.md) anlegen.
 
 ## Demo-Ablauf
 

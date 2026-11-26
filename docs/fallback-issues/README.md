@@ -2,7 +2,7 @@
 
 Fertig formulierte Tickets, falls `/to-spec` oder `/to-tickets` mit Ihrem Modell nicht klappen.
 Jede Datei ist der Text eines GitHub-Issues. Legen Sie ein oder mehrere Tickets in Ihrem Fork an
-(vorher `gh repo set-default <IHR-KONTO>/ccdo-vl5-agentic-todo`, Labels siehe `docs/uebung.md`):
+(vorher `gh repo set-default <IHR-KONTO>/ccdo-vl5-agentic-todo`, Labels siehe `docs/lokaler-agent-loop.md`):
 
 ```bash
 gh issue create --label ready-for-agent --title "GTD-Status für Aufgaben" \
