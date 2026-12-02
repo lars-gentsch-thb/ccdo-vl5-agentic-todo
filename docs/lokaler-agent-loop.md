@@ -21,8 +21,8 @@ Bitte vor der Übung installieren und testen:
 - GitHub-Konto und die GitHub CLI, angemeldet: `gh auth login`, Test mit `gh auth status`
 - JDK 21 (Maven müssen Sie nicht installieren, das erledigt `./mvnw`)
 - Node.js (für `npx`)
-- OpenCode 2, z. B. `npm install -g @opencode/cli` oder `brew install anomalyco/tap/opencode-v2`
-  (weitere Wege: https://opencode.ai/docs), Test mit `opencode --version`
+- OpenCode 2 (macOS, Linux, Windows über WSL): `curl -fsSL https://opencode.ai/v2/install | bash`
+  (weitere Wege: https://opencode.ai/docs), danach Terminal neu öffnen und mit `opencode --version` testen
 - Ein kostenloses Modell über OpenCode Zen: `opencode` starten, `/connect` eingeben, **OpenCode** wählen und anmelden.
   Danach mit `/models` ein Modell mit „Free“ im Namen wählen, z. B. *DeepSeek V4.1 Flash Free*.
   Die Liste der Gratismodelle wechselt, aktuell steht sie unter https://opencode.ai/docs/zen.
