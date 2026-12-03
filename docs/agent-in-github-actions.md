@@ -49,9 +49,12 @@ erledigen im Workflow ein paar Zeilen `git` und `gh`.
 2. Kommentar schreiben: `/oc Bitte dieses Issue umsetzen.`
 3. Der Workflow quittiert im Issue mit einem Link auf den laufenden Job.
 4. Nach einigen Minuten: Kommentar mit Link auf den PR, oder Hinweis auf Abbruch (z. B. roter Build).
-5. Im PR läuft die CI nicht automatisch los, weil PRs, die mit `GITHUB_TOKEN` angelegt werden, keine weiteren
-   Workflows auslösen. Starten Sie sie von Hand: *Actions* → *CI* → *Run workflow* mit dem Branch
-   `opencode/issue-…`, oder `gh workflow run ci.yml --ref <branch>`.
+5. Im PR startet die CI nicht sofort: GitHub zeigt den Hinweis, dass der Workflow auf die Freigabe durch einen
+   Maintainer wartet. Klicken Sie auf den Button zur Freigabe, dann baut und testet die CI den PR.
+   Grund: PRs, die `github-actions[bot]` (also der Workflow mit `GITHUB_TOKEN`) anlegt, dürfen seit 2026
+   Workflows nur nach Freigabe ausführen. Generierter Code soll nicht von selbst Workflows mit Zugriff auf
+   Secrets starten, wie bei PRs von Copilot (https://github.blog/changelog/2026-06-11-bot-created-pull-requests-can-run-workflows-if-approved/).
+   Bewusst so gelassen: Die Freigabe ist der Punkt, an dem ein Mensch entscheidet, ob Agenten-Code in die CI darf.
 
 ## Was im Workflow steckt
 
@@ -86,7 +89,8 @@ Schutzmaßnahmen gegen Missbrauch:
 - Ob die Gratismodelle in CI auch **ganz ohne** `OPENCODE_API_KEY` erreichbar sind, ist in der Doku nicht eindeutig
   beschrieben. Der dokumentierte Weg ist ein Key, daher setzt der Workflow ihn.
 - Vor der Demo einmal mit einem kleinen Issue testen (Laufzeit, Modell, Rechte).
-- Für Studierenden-Forks ist der Agent in GitHub Actions nicht gedacht: Jede Person bräuchte einen eigenen Key als Secret.
+- Zum Nachbauen im eigenen Fork brauchen Studierende einen eigenen OpenCode-API-Key als Secret `OPENCODE_API_KEY`.
+  In Forks sind Actions zunächst deaktiviert: im Fork unter *Actions* die Workflows erlauben.
 
 ## Quellen
 
@@ -97,5 +101,6 @@ Schutzmaßnahmen gegen Missbrauch:
 - Alte GitHub-Integration (OpenCode 1): https://opencode.ai/docs/github
 - Entfernung der Action, Changelog v2.2.0: https://github.com/anomalyco/opencode/blob/dev/CHANGELOG.md
 - npm-Paket: https://www.npmjs.com/package/@opencode/cli
+- GitHub: PRs von `github-actions[bot]` brauchen Freigabe: https://github.blog/changelog/2026-06-11-bot-created-pull-requests-can-run-workflows-if-approved/
 - GitHub: Ereignis `issue_comment`: https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#issue_comment
 - GitHub: Script Injection vermeiden: https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#understanding-the-risk-of-script-injections
