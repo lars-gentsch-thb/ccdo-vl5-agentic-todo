@@ -19,7 +19,7 @@ PROMPT.md                              Auftrag an den Agenten pro Issue
 ralph.sh                               Lehrbeispiel Ralph-Loop: Issue → Agent → verify → PR
 opencode.jsonc                         Was der Agent nicht darf (commit, push, PR …)
 docs/lokaler-agent-loop.md            Übung: Lokaler Agent-Loop, Schritt für Schritt
-docs/fallback-issues/                  fertige Tickets, falls /to-tickets nicht klappt
+docs/fallback-issues/                  fertige Tickets, falls @to-tickets nicht klappt
 docs/agent-in-github-actions.md        Demo: OpenCode als Agent in GitHub Actions
 .github/workflows/ci.yml               Build + Tests, Trivy-Scan (fs)
 .github/workflows/opencode.yml         Agent in GitHub Actions: per Kommentar /oc

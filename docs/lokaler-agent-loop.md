@@ -9,8 +9,8 @@ Ablauf (ca. 80 Minuten):
 | Zeit | Schritt | Werkzeug |
 |---|---|---|
 | vorab | Fork, Labels, Skills einrichten | `gh`, `npx` |
-| 20 min | Anforderung klären und als Spec-Issue festhalten | `/grill-me`, `/to-spec` |
-| 15 min | Spec in kleine Tickets schneiden | `/to-tickets` |
+| 20 min | Anforderung klären und als Spec-Issue festhalten | `@grill-me`, `@to-spec` |
+| 15 min | Spec in kleine Tickets schneiden | `@to-tickets` |
 | 30 min | Agent arbeitet die Tickets ab | `./ralph.sh` |
 | 15 min | Pull Requests reviewen | Checkliste unten |
 
@@ -76,12 +76,11 @@ Nehmen Sie bei der Auswahl mindestens `grill-me`, `to-spec`, `to-tickets` und `s
 Starten Sie danach `opencode` im Repo-Ordner und geben Sie ein:
 
 ```text
-/setup-matt-pocock-skills
+@setup-matt-pocock-skills
 ```
 
 Antworten Sie: Issue-Tracker **GitHub**, Label für fertige Tickets **ready-for-agent**, Doku-Ordner **docs**.
-Falls OpenCode den Befehl nicht anbietet, schreiben Sie stattdessen `@setup-matt-pocock-skills`
-(so lädt OpenCode 2 einen Skill laut https://opencode.ai/docs/skills).
+In OpenCode 2 sind Skills keine Slash-Befehle: Sie rufen sie mit `@` auf (siehe https://opencode.ai/docs/skills).
 Committen und pushen Sie die erzeugten Dateien (z. B. `docs/agents/`, Ergänzung in `AGENTS.md`).
 
 ## 2. Anforderung klären (20 min)
@@ -89,7 +88,7 @@ Committen und pushen Sie die erzeugten Dateien (z. B. `docs/agents/`, Ergänzung
 Suchen Sie sich eine Erweiterung aus der Liste unten aus. Starten Sie in OpenCode:
 
 ```text
-/grill-me Ich möchte die Todo-App um <Erweiterung> erweitern.
+@grill-me Ich möchte die Todo-App um <Erweiterung> erweitern.
 ```
 
 Der Agent stellt Ihnen Fragen, eine nach der anderen. Beantworten Sie sie knapp und entscheiden Sie sich.
@@ -98,7 +97,7 @@ Halten Sie den Umfang klein: Was in 30 Minuten Agentenzeit nicht fertig wird, ge
 Danach:
 
 ```text
-/to-spec
+@to-spec
 ```
 
 Der Agent legt ein Spec-Issue an. Markieren Sie es als Spec, damit der Loop es nicht selbst bearbeitet:
@@ -111,14 +110,14 @@ gh issue edit <NR-DES-SPEC-ISSUES> --add-label spec
 ## 3. Tickets schneiden (15 min)
 
 ```text
-/to-tickets #<NR-DES-SPEC-ISSUES>
+@to-tickets #<NR-DES-SPEC-ISSUES>
 ```
 
 Der Agent zerlegt die Spec in kleine, durchgehende Tickets („tracer bullets“) mit Label `ready-for-agent`.
 Prüfen Sie die Tickets auf GitHub: Ist jedes Ticket allein umsetzbar und testbar? Zu große Tickets teilen,
 Unklares nachschärfen. Drei bis fünf Tickets sind für 30 Minuten genug.
 
-Klappt `/to-tickets` nicht, nehmen Sie die fertigen Tickets aus `docs/fallback-issues/` (siehe unten).
+Klappt `@to-tickets` nicht, nehmen Sie die fertigen Tickets aus `docs/fallback-issues/` (siehe unten).
 
 ## 4. Agent arbeiten lassen (30 min)
 
@@ -169,7 +168,7 @@ Mergen Sie gute PRs. Bei schlechten: Kommentar schreiben, PR schließen, Ticket 
 
 ## Fallback: fertige Tickets
 
-Wenn `/grill-me`, `/to-spec` oder `/to-tickets` mit Ihrem Modell nicht klappen, legen Sie fertige Tickets an.
+Wenn `@grill-me`, `@to-spec` oder `@to-tickets` mit Ihrem Modell nicht klappen, legen Sie fertige Tickets an.
 Beispiel für den Pomodoro-Zähler:
 
 ```bash
